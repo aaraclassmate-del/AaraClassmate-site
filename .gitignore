@@ -1,0 +1,8 @@
+# Local tooling and test output
+.claude/
+.playwright-mcp/
+
+# Source material from the client (already processed into assets/img)
+Glossy AARA Classmate Emblem.png
+IMG-*.jpg
+attachments.zip
