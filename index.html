@@ -718,6 +718,24 @@ html:has(#loader:not(.ld-out)){overflow:hidden}
 @keyframes mapTagIn{to{opacity:1;transform:translate(-50%,calc(-100% - 52px)) scale(1)}}
 @keyframes mapTagBob{0%,100%{opacity:1;transform:translate(-50%,calc(-100% - 52px))}50%{opacity:1;transform:translate(-50%,calc(-100% - 60px))}}
 @media(prefers-reduced-motion:reduce){.map-head>div>*,.map-head .btn,.map-frame{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}.map-scan,.map-pulse{display:none}#map .map-tag{animation:none!important;opacity:1;transform:translate(-50%,calc(-100% - 52px))}}
+/* navbar: yellow bar that glides along the header line after the mouse */
+.nav-glide{position:absolute;left:0;bottom:-3px;z-index:2;width:0;height:5px;border-radius:5px;background:var(--yellow);box-shadow:0 0 14px rgba(245,190,0,.75),0 0 3px rgba(245,190,0,.9);pointer-events:none;will-change:transform,width;opacity:0;transition:opacity .4s ease}
+header.has-glide .nav-glide{opacity:1}
+header.has-glide nav a:not(.btn)::after{display:none}
+header.has-glide nav a:not(.btn).on{color:var(--blue)}
+@media(max-width:860px){.nav-glide{display:none}}
+@media(min-width:861px){header .brand,nav a{white-space:nowrap}}
+@media(min-width:861px) and (max-width:1060px){nav{gap:16px}nav a{font-size:.95rem}nav .btn{padding:10px 16px}}
+/* navbar glass: 50% see-through with frosted blur */
+header{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.5));-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 24px -16px rgba(13,24,48,.35);border-bottom:1px solid rgba(255,255,255,.35)}
+/* Our work: all 6 notebooks in one row (swipe row on small screens) */
+#work .works{grid-template-columns:repeat(6,minmax(0,1fr));gap:26px;max-width:1120px}
+#work .works h3{font-size:1.02rem;line-height:1.25}
+#work .works p{font-size:.85rem}
+#work .works .inside{font-size:.82rem;padding:28% 8% 0 16%}
+@media(max-width:1000px) and (min-width:861px){#work .works{gap:16px}#work .works .inside{font-size:.74rem}}
+@media(max-width:860px){#work .works{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:38%;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;max-width:none}#work .works::-webkit-scrollbar{display:none}#work .works>li{scroll-snap-align:start}}
+@media(max-width:560px){#work .works{grid-auto-columns:62%}#work .works .inside{font-size:.9rem}}
 </style>
 </head>
 <body id="top">
@@ -728,8 +746,8 @@ html:has(#loader:not(.ld-out)){overflow:hidden}
 <header><div class="wrap">
 <a class="brand" href="#top"><img src="https://aara-classmate.vercel.app/assets/img/logo-mark.png" alt="" onerror="this.remove()">Aara Classmate</a>
 <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#notebooks">Notebooks</a><a href="#products">Products</a><a href="#work">Our work</a><a href="#faq">FAQ</a><a class="btn btn-wa" href="#quote"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-2.9.76.78-2.83-.2-.31A8.2 8.2 0 1 1 12 20.2zm4.5-6.14c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5l.37-.43c.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.9 4.9 0 0 0 1.02 2.58 11.1 11.1 0 0 0 4.27 3.77c.6.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>Get a quote</a></nav>
-</div></header>
+<nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#notebooks">Notebooks</a><a href="#products">Other products</a><a href="#work">Our work</a><a href="#faq">FAQ</a><a class="btn btn-wa" href="#quote"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-2.9.76.78-2.83-.2-.31A8.2 8.2 0 1 1 12 20.2zm4.5-6.14c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5l.37-.43c.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.9 4.9 0 0 0 1.02 2.58 11.1 11.1 0 0 0 4.27 3.77c.6.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>Get a quote</a></nav>
+</div><span class="nav-glide" aria-hidden="true"></span></header>
 <main id="main">
 <div class="hero"><div class="hero-beams" aria-hidden="true"><i class="beam"></i><i class="beam up"></i><i class="beam"></i></div><div class="wrap">
 <div><h1>Notebooks with your school's name on every cover</h1>
@@ -870,7 +888,7 @@ html:has(#loader:not(.ld-out)){overflow:hidden}
 <p>Custom school notebooks and institutional supplies, designed for your school and printed at our Sivakasi unit since 2023.</p>
 <a class="btn btn-wa" href="https://wa.me/917397093123"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-2.9.76.78-2.83-.2-.31A8.2 8.2 0 1 1 12 20.2zm4.5-6.14c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5l.37-.43c.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.9 4.9 0 0 0 1.02 2.58 11.1 11.1 0 0 0 4.27 3.77c.6.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>Chat on WhatsApp</a>
 </div>
-<div class="foot-col"><h3>Explore</h3><ul><li><a href="#about">About us</a></li><li><a href="#notebooks">Notebooks</a></li><li><a href="#products">Products</a></li><li><a href="#work">Our work</a></li><li><a href="#faq">FAQ</a></li><li><a href="#quote">Get a quote</a></li></ul></div>
+<div class="foot-col"><h3>Explore</h3><ul><li><a href="#about">About us</a></li><li><a href="#notebooks">Notebooks</a></li><li><a href="#products">Other products</a></li><li><a href="#work">Our work</a></li><li><a href="#faq">FAQ</a></li><li><a href="#quote">Get a quote</a></li></ul></div>
 <div class="foot-col"><h3>Products</h3><ul><li><a href="#notebooks">Notebooks</a></li><li><a href="#notebooks">Record notes</a></li><li><a href="#products">Uniforms</a></li><li><a href="#products">Bags and ID cards</a></li><li><a href="#products">Calendars</a></li><li><a href="#products">Teachers' Day gifts</a></li></ul></div>
 <div class="foot-col"><h3>Contact</h3><ul><li><a href="tel:+918838489961">+91 88384 89961</a></li><li><a href="tel:+917397093123">+91 73970 93123</a></li><li><a href="mailto:aaraclassmate@gmail.com">aaraclassmate@gmail.com</a></li><li>Open 9 AM to 9 PM, every day</li><li>Karur &middot; Sivakasi, Tamil Nadu</li></ul></div>
 </div>
@@ -1017,6 +1035,24 @@ const show=(v,now)=>{bar.style.width=(v*100).toFixed(2)+'%';pct.textContent=Math
 let last=t0;const tick=now=>{if(done)return;const el=now-t0,dt=Math.max(0,now-last);last=now;const base=.9*(1-Math.pow(1-Math.min(1,el/1400),3));p=(loaded&&el>1200)?Math.min(1,Math.max(p,base)+dt/3000):Math.max(p,base);show(p,now);if(p>=1){done=true;setTimeout(()=>{L.classList.add('ld-out');setTimeout(()=>L.remove(),950)},280);return}requestAnimationFrame(tick)};
 requestAnimationFrame(tick);setTimeout(()=>{if(!done){done=true;show(1);L.classList.add('ld-out');setTimeout(()=>L.remove(),950)}},6500);})();
 addEventListener('blur',()=>{const f=document.querySelector('#map iframe');if(f&&document.activeElement===f)f.parentElement.classList.add('touched')});
+(()=>{const hd=document.querySelector('header'),g=hd&&hd.querySelector('.nav-glide');
+if(!g||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+hd.classList.add('has-glide');
+const links=[...hd.querySelectorAll('nav a:not(.btn)')],brand=hd.querySelector('.brand');
+let L=0,R=0,tl=0,tr=0,hov=false,raf=0;
+const box=el=>{const r=el.getBoundingClientRect(),o=hd.getBoundingClientRect();return[r.left-o.left,r.right-o.left]};
+const current=()=>{let cur=null;for(const a of links){const s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=a}return cur};
+const rest=()=>{const a=current();links.forEach(l=>l.classList.toggle('on',l===a));if(a)[tl,tr]=box(a);else{const[b]=box(brand);tl=b;tr=b+70}};
+let last=0;const tick=now=>{const dt=Math.min(64,last?now-last:16.7);last=now;const k=f=>1-Math.pow(1-f,dt/16.7),right=tr>R,fast=k(.3),slow=k(.11);R+=(tr-R)*(right?fast:slow);L+=(tl-L)*(right?slow:fast);
+ g.style.transform='translateX('+L.toFixed(1)+'px)';g.style.width=Math.max(0,R-L).toFixed(1)+'px';
+ if(Math.abs(tr-R)+Math.abs(tl-L)>.4)raf=requestAnimationFrame(tick);else{raf=0;last=0}};
+const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+hd.addEventListener('mousemove',e=>{if(innerWidth<=860)return;hov=true;const a=e.target.closest('nav a:not(.btn)');
+ if(a)[tl,tr]=box(a);else{const x=e.clientX-hd.getBoundingClientRect().left;tl=x-116;tr=x-6}go()});
+hd.addEventListener('mouseleave',()=>{hov=false;rest();go()});
+let sq=0;addEventListener('scroll',()=>{if(hov||sq)return;sq=requestAnimationFrame(()=>{sq=0;rest();go()})},{passive:true});
+addEventListener('resize',()=>{if(!hov){rest();go()}});
+rest();L=R=tl;go();})();
 </script>
 </body>
 </html>
