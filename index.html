@@ -305,7 +305,7 @@ footer{background:#0d1830}
 /* About shelf the hero notebooks fly into */
 .covers{transform-origin:0 0;will-change:transform}
 .about-shelf{width:100%;max-width:580px;aspect-ratio:580/508;margin-inline:auto;align-self:center}
-@media(max-width:860px){.about-grid{grid-template-columns:minmax(0,1fr);gap:28px}.about-shelf{max-width:480px}}
+@media(max-width:860px){.about-grid{grid-template-columns:minmax(0,1fr);gap:28px}.about-shelf{max-width:480px}.about-grid>.about-art{display:contents}.about-grid .about-shelf{order:-1}.about-grid .toon{order:2}}
 /* notebook types: real openable notebooks */
 .nt-shelf{position:relative;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 32px;margin-top:36px}
 .nt-item{transition:opacity .4s ease}
@@ -855,6 +855,16 @@ html.tz-lock{overflow:hidden}
 .pcard.launch .pc-chip{opacity:0}
 @media(max-width:560px){.pcard.has-work .pcard-img{padding:12px}.pc-coll{gap:7px}.pcard.has-work .pc-see{margin:0 20px}}
 @media(prefers-reduced-motion:reduce){.pc-coll .pc-chip{animation:none}}
+/* QA fixes: focus ring, light colour scheme, error state, sizes, tap targets, overflow guard */
+:root{color-scheme:light}
+body{overflow-x:clip}
+.hero,#work{overflow-x:clip}
+:where(a,button,[role=button],input,textarea,select,summary,[tabindex]):focus-visible{outline:3px solid #f2c200;outline-offset:3px;box-shadow:0 0 0 6px rgba(13,24,48,.28);border-radius:4px}
+#form :is(input,textarea):user-invalid{border-color:#d93036;box-shadow:inset 0 -2px 0 #d93036}
+#form :is(input,textarea):user-invalid:focus-visible{outline-color:#d93036}
+.trust-label{font-size:.75rem}
+.trustbar .mq-name small{font-size:.72rem}
+@media(max-width:860px){.site-footer .foot-col li a{display:inline-block;padding:7px 0}.site-footer .foot-col li{margin:0}}
 </style>
 </head>
 <body id="top">
@@ -992,7 +1002,7 @@ html.tz-lock{overflow:hidden}
 <form id="form">
 <label>Your name<input name="name" required autocomplete="name"></label>
 <label>School or institution<input name="school" required autocomplete="organization"></label>
-<label>Phone number<input name="phone" type="tel" required autocomplete="tel"></label>
+<label>Phone number<input inputmode="tel" pattern="[0-9+ \-]{10,15}" title="Enter a 10 digit mobile number" name="phone" type="tel" required autocomplete="tel"></label>
 <fieldset><legend>Interested in</legend><label><input type="checkbox" name="item" value="Notebooks">Notebooks</label><label><input type="checkbox" name="item" value="Record notes">Record notes</label><label><input type="checkbox" name="item" value="Uniforms">Uniforms</label><label><input type="checkbox" name="item" value="Bags, ID cards">Bags, ID cards</label><label><input type="checkbox" name="item" value="Calendars">Calendars</label><label><input type="checkbox" name="item" value="Gifts">Gifts</label></fieldset>
 <label>Quantities and details<textarea name="details" rows="4"></textarea></label>
 <button class="btn btn-wa" type="submit"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-2.9.76.78-2.83-.2-.31A8.2 8.2 0 1 1 12 20.2zm4.5-6.14c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5l.37-.43c.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.9 4.9 0 0 0 1.02 2.58 11.1 11.1 0 0 0 4.27 3.77c.6.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>Get a quote on WhatsApp</button>
@@ -1136,6 +1146,7 @@ const yr=document.getElementById('year');if(yr)yr.textContent=new Date().getFull
 const menu=$('#menu'),nav=$('nav');
 menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('show'));
 nav.onclick=e=>{if(e.target.closest('a')){nav.classList.remove('show');menu.setAttribute('aria-expanded',false)}};
+const closeMenu=f=>{if(!nav.classList.contains('show'))return;nav.classList.remove('show');menu.setAttribute('aria-expanded','false');if(f)menu.focus()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu(true)});document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenu(false)});
 const map={Uniforms:['Uniforms'],Accessories:['Bags, ID cards'],'Gifts and calendars':['Gifts','Calendars']};
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>(map[a.dataset.pick]||[a.dataset.pick]).forEach(v=>{const c=$(`input[value="${v}"]`);if(c)c.checked=true})));
 $('#form').addEventListener('submit',e=>{
