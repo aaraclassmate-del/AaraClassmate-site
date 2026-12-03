@@ -683,6 +683,41 @@ html:has(#loader:not(.ld-out)){overflow:hidden}
 .pcard p{color:#dfe7f8}
 .pcard a{width:fit-content}
 @media(max-width:560px){.pcard h3,.pcard p,.pcard a{margin-left:20px;margin-right:20px}}
+/* map of the Sivakasi unit, between FAQ and Get a quote */
+#map{position:relative;z-index:5;background:rgba(255,255,255,.9);padding:8px 0 calc(64px + var(--sep));transform:none!important}
+.map-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;margin-bottom:22px}
+.map-head h2{margin-bottom:.3rem}
+.map-head p{margin:0;max-width:56ch;color:#4a5670}
+.map-head .btn{flex-shrink:0}
+.map-frame{position:relative;height:clamp(300px,42vw,440px);border-radius:14px;overflow:hidden;background:#e7ecf5;box-shadow:0 0 0 1px rgba(20,33,63,.08),0 24px 50px -24px rgba(20,33,63,.45)}
+.map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* map animation: card unfolds, radar sweep, pulsing pin and a floating label */
+.map-kicker{display:inline-block;font:700 .78rem "Hind Madurai",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#1d3f8f;margin-bottom:.35rem}
+.map-head>div>*,.map-head .btn{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+#map.visible .map-head>div>*,#map.visible .map-head .btn{opacity:1;transform:none}
+#map.visible .map-head>div>:nth-child(2){transition-delay:.1s}
+#map.visible .map-head>div>:nth-child(3){transition-delay:.2s}
+#map.visible .map-head .btn{transition-delay:.3s}
+.map-frame{clip-path:inset(46% 46% 46% 46% round 40px);transform:translateY(30px) scale(.96);transition:clip-path 1.2s cubic-bezier(.65,0,.25,1) .25s,transform 1.2s cubic-bezier(.22,1,.36,1) .25s}
+#map.visible .map-frame{clip-path:inset(0 0 0 0 round 14px);transform:none}
+.map-fx{position:absolute;inset:0;pointer-events:none;transition:opacity .5s ease}
+.map-frame.touched .map-fx{opacity:0}
+.map-scan{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,216,77,.0) 40%,rgba(255,216,77,.35) 50%,rgba(255,216,77,0) 60%,transparent 70%);transform:translateX(-110%)}
+#map.visible .map-scan{animation:mapScan 1.6s cubic-bezier(.4,0,.2,1) 1.2s both}
+@keyframes mapScan{to{transform:translateX(110%)}}
+.map-pulse{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #e8b400;box-shadow:0 0 0 3px rgba(29,63,143,.25);opacity:0}
+#map.visible .map-pulse{animation:mapPulse 2.4s ease-out 1.8s infinite}
+#map.visible .map-pulse.p2{animation-delay:3s}
+@keyframes mapPulse{0%{transform:scale(.4);opacity:.95}80%{opacity:.15}100%{transform:scale(4.2);opacity:0}}
+.map-tag{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:12px;background:#14213f;color:#fff;font:700 .9rem "Anek Latin",sans-serif;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(13,24,48,.7);opacity:0;transform:translate(-50%,calc(-100% - 70px)) scale(.6);transform-origin:50% 100%}
+.map-tag::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;margin-left:-6px;background:#14213f;transform:rotate(45deg)}
+.map-tag img{width:34px;height:auto;padding:3px 4px;border-radius:7px;background:#fff}
+.map-tag small{display:block;font:500 .72rem "Hind Madurai",sans-serif;color:#ffd84d;letter-spacing:.04em}
+.map-tag>span{line-height:1.15}
+#map.visible .map-tag{animation:mapTagIn .7s cubic-bezier(.34,1.56,.64,1) 1.6s forwards,mapTagBob 3.2s ease-in-out 2.4s infinite}
+@keyframes mapTagIn{to{opacity:1;transform:translate(-50%,calc(-100% - 52px)) scale(1)}}
+@keyframes mapTagBob{0%,100%{opacity:1;transform:translate(-50%,calc(-100% - 52px))}50%{opacity:1;transform:translate(-50%,calc(-100% - 60px))}}
+@media(prefers-reduced-motion:reduce){.map-head>div>*,.map-head .btn,.map-frame{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}.map-scan,.map-pulse{display:none}#map .map-tag{animation:none!important;opacity:1;transform:translate(-50%,calc(-100% - 52px))}}
 </style>
 </head>
 <body id="top">
@@ -807,14 +842,15 @@ html:has(#loader:not(.ld-out)){overflow:hidden}
 </div>
 </div>
 </div></section>
+<section id="map" aria-label="Map of our registered office in Karur"><div class="wrap"><div class="map-head"><div><span class="map-kicker">Find us</span><h2>Visit our Karur office</h2><p>SF No. 202, Rayanur Road, T. Chellandipalayam, Karur</p></div><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=10.9367154,78.0783592" target="_blank" rel="noopener">Get directions</a></div><div class="map-frame"><iframe src="https://maps.google.com/maps?q=10.9367154,78.0783592&amp;z=16&amp;output=embed" title="Aara Classmate registered office, Karur, on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="map-fx" aria-hidden="true"><span class="map-scan"></span><span class="map-pulse"></span><span class="map-pulse p2"></span><span class="map-tag"><img src="assets/img/logo-mark.png" alt="" width="240" height="175"><span>Aara Classmate<small>Registered office</small></span></span></div></div></div></section>
 <div class="sep-deco sd-quote" aria-hidden="true"><span class="sd-rings"></span></div>
 <section id="quote"><div class="wrap quote">
 <div><h2>Get a quote</h2><p>Send your list and we will reply with a price.</p>
 <div class="contact">
 <p><strong>Call or WhatsApp</strong><br><a href="tel:+918838489961">+91 88384 89961</a><br><a href="tel:+917397093123">+91 73970 93123</a></p>
 <p><strong>Email</strong><br><a href="mailto:aaraclassmate@gmail.com">aaraclassmate@gmail.com</a></p>
-<address><strong>Registered office, Karur</strong><br>SF No. 202, Rayanur Road, T. Chellandipalayam, Karur 3<br><a href="https://www.google.com/maps/search/?api=1&query=Rayanur+Road+T+Chellandipalayam+Karur">Open in Google Maps</a></address>
-<address><strong>Manufacturing unit, Sivakasi</strong><br>581, 106/A9/3, Chairman P.K.S.A. Arumugam Road, Old Virudhunagar Road, Sivakasi 626189<br><a href="https://www.google.com/maps/search/?api=1&query=Chairman+P.K.S.A.+Arumugam+Road+Sivakasi+626189">Open in Google Maps</a></address>
+<address><strong>Registered office, Karur</strong><br>SF No. 202, Rayanur Road, T. Chellandipalayam, Karur 3<br><a href="https://www.google.com/maps/search/Rayanur+Road+T+Chellandipalayam+Karur/@10.9367154,78.0783592,16z">Open in Google Maps</a></address>
+<address><strong>Manufacturing unit, Sivakasi</strong><br>581, 106/A9/3, Chairman P.K.S.A. Arumugam Road, Old Virudhunagar Road, Sivakasi 626189<br><a href="https://www.google.com/maps/place/Chairman+P.K.S.A.Arumugam+Rd,+Senayapuram+Colony,+Sivakasi,+Tamil+Nadu/@9.4516137,77.8039107,17z">Open in Google Maps</a></address>
 </div></div>
 <form id="form">
 <label>Your name<input name="name" required autocomplete="name"></label>
@@ -980,6 +1016,7 @@ addEventListener('load',()=>{loaded=true},{once:true});setTimeout(()=>{loaded=tr
 const show=(v,now)=>{bar.style.width=(v*100).toFixed(2)+'%';pct.textContent=Math.round(v*100)+'%';const W=fill.offsetWidth,H=fill.offsetHeight,A=H*.05,lam=Math.max(160,H*1.05),ph=(now||0)/240,lvl=(1-v)*(H+2*A)-A,pts=[];for(let x=0;x<=W+28;x+=28){pts.push(x+'px '+(lvl+A*Math.sin(2*Math.PI*x/lam+ph)).toFixed(1)+'px')}pts.push(W+'px '+H+'px','0px '+H+'px');fill.style.clipPath='polygon('+pts.join(',')+')'};
 let last=t0;const tick=now=>{if(done)return;const el=now-t0,dt=Math.max(0,now-last);last=now;const base=.9*(1-Math.pow(1-Math.min(1,el/1400),3));p=(loaded&&el>1200)?Math.min(1,Math.max(p,base)+dt/3000):Math.max(p,base);show(p,now);if(p>=1){done=true;setTimeout(()=>{L.classList.add('ld-out');setTimeout(()=>L.remove(),950)},280);return}requestAnimationFrame(tick)};
 requestAnimationFrame(tick);setTimeout(()=>{if(!done){done=true;show(1);L.classList.add('ld-out');setTimeout(()=>L.remove(),950)}},6500);})();
+addEventListener('blur',()=>{const f=document.querySelector('#map iframe');if(f&&document.activeElement===f)f.parentElement.classList.add('touched')});
 </script>
 </body>
 </html>
