@@ -4,17 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-/* Leaving "desktop site" on a phone: the browser reloads but can keep the zoomed-out desktop scale or a desktop-wide layout.
-   Re-apply the phone viewport once so it snaps back to the mobile view at 100%. Never runs in desktop mode (desktop user agent). */
-(function(){var m=document.querySelector('meta[name=viewport]');if(!m)return;var base=m.getAttribute('content');
-function fix(){try{var vv=window.visualViewport,cw=document.documentElement.clientWidth,sw=screen.width||cw;
- var phone=/Mobi|Android|iPhone|iPod/i.test(navigator.userAgent);
- var zoomedOut=phone&&vv&&vv.scale<0.98&&cw<=860;
- var stuckWide=phone&&cw>sw*1.5;
- if(zoomedOut||stuckWide){m.setAttribute('content','width=device-width, initial-scale=1, maximum-scale=1');setTimeout(function(){m.setAttribute('content',base)},450)}}catch(e){}}
-addEventListener('load',function(){setTimeout(fix,80)});
-addEventListener('pageshow',function(e){if(e.persisted)setTimeout(fix,80)});
-addEventListener('orientationchange',function(){setTimeout(fix,350)});})();
+/* Leaving "desktop site" on a phone: the browser reloads the mobile layout but can keep the zoomed-out desktop scale.
+   Only then (mobile layout, zoomed out, page not scrolled yet) re-apply the phone viewport once so it shows at 100%.
+   It never acts on a desktop-wide layout, so desktop view is never switched to mobile. */
+(function(){var m=document.querySelector('meta[name=viewport]');if(!m)return;var base=m.getAttribute('content'),done=false;
+function fix(){try{if(done||scrollY>40)return;var vv=window.visualViewport,cw=document.documentElement.clientWidth;
+ if(vv&&vv.scale<0.98&&cw<=600){done=true;m.setAttribute('content','width=device-width, initial-scale=1, maximum-scale=1');setTimeout(function(){m.setAttribute('content',base)},450)}}catch(e){}}
+addEventListener('DOMContentLoaded',function(){setTimeout(fix,60)});})();
 </script>
 <script>(function(){try{var n=navigator,c=n.connection||{},t=c.effectiveType||"",q=location.search;var lite=/[?&]lite=1/.test(q)||c.saveData===true||/(^|-)2g$|^3g$/.test(t)||(n.deviceMemory&&n.deviceMemory<=2)||matchMedia("(prefers-reduced-data: reduce)").matches;if(lite)document.documentElement.classList.add("lite")}catch(e){}})();</script>
 <title>Aara Classmate | Custom school notebooks and record notes, Sivakasi</title>
