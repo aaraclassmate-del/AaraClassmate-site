@@ -3,6 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Leaving "desktop site" on a phone: the browser reloads but can keep the zoomed-out desktop scale or a desktop-wide layout.
+   Re-apply the phone viewport once so it snaps back to the mobile view at 100%. Never runs in desktop mode (desktop user agent). */
+(function(){var m=document.querySelector('meta[name=viewport]');if(!m)return;var base=m.getAttribute('content');
+function fix(){try{var vv=window.visualViewport,cw=document.documentElement.clientWidth,sw=screen.width||cw;
+ var phone=/Mobi|Android|iPhone|iPod/i.test(navigator.userAgent);
+ var zoomedOut=phone&&vv&&vv.scale<0.98&&cw<=860;
+ var stuckWide=phone&&cw>sw*1.5;
+ if(zoomedOut||stuckWide){m.setAttribute('content','width=device-width, initial-scale=1, maximum-scale=1');setTimeout(function(){m.setAttribute('content',base)},450)}}catch(e){}}
+addEventListener('load',function(){setTimeout(fix,80)});
+addEventListener('pageshow',function(e){if(e.persisted)setTimeout(fix,80)});
+addEventListener('orientationchange',function(){setTimeout(fix,350)});})();
+</script>
 <script>(function(){try{var n=navigator,c=n.connection||{},t=c.effectiveType||"",q=location.search;var lite=/[?&]lite=1/.test(q)||c.saveData===true||/(^|-)2g$|^3g$/.test(t)||(n.deviceMemory&&n.deviceMemory<=2)||matchMedia("(prefers-reduced-data: reduce)").matches;if(lite)document.documentElement.classList.add("lite")}catch(e){}})();</script>
 <title>Aara Classmate | Custom school notebooks and record notes, Sivakasi</title>
 <meta name="description" content="Custom printed notebooks, record notes and graph books for schools, designed with your school's name and printed at our Sivakasi unit. Ask for a quote on WhatsApp.">
@@ -878,6 +891,8 @@ header{-webkit-transform:translateZ(0);transform:translateZ(0)}
 .lite header{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(250,248,243,.97)}
 .lite .tz-backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
 .lite .pc-coll .pc-chip{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* keep text size steady when switching views or rotating */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </style>
 </head>
 <body id="top">
