@@ -1301,6 +1301,13 @@ const fly=async card=>{if(busy)return;const block=document.getElementById(card.d
 cards.forEach(card=>{card.addEventListener('click',e=>{if(e.target.closest('a'))return;fly(card)});
  card.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===card){e.preventDefault();fly(card)}})});
 })();
+// address follows the section on screen: /#about, /#work ... (replaces the entry, so Back is not flooded)
+(()=>{const base=document.title,names={about:'About',notebooks:'Notebooks',products:'Other products',work:'Our work',faq:'FAQ',map:'Find us',quote:'Get a quote'};
+const secs=Object.keys(names).map(id=>document.getElementById(id)).filter(Boolean);let cur=location.hash.slice(1),q=0,ready=false;
+const pick=()=>{q=0;let id='';const line=innerHeight*.35;for(const s of secs){if(s.getBoundingClientRect().top<=line)id=s.id}
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)id=secs[secs.length-1].id;
+ if(id===cur)return;cur=id;history.replaceState(history.state,'',id?'#'+id:location.pathname+location.search);document.title=id?names[id]+' | Aara Classmate':base};
+addEventListener('scroll',()=>{if(ready&&!q)q=setTimeout(pick,90)},{passive:true});addEventListener('hashchange',()=>{cur=location.hash.slice(1)});const arm=()=>{if(document.getElementById('loader'))return setTimeout(arm,250);setTimeout(()=>{ready=true;pick()},500)};addEventListener('load',arm);})();
 </script>
 </body>
 </html>
