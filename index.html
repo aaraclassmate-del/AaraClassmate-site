@@ -1161,7 +1161,8 @@ if(ntShelf){
   b.classList.add('open');b.setAttribute('aria-expanded','true');b.parentElement.classList.add('on');ntShelf.classList.add('has-open');
  };
  nts.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();if(b._f)return;
-  if(!b.classList.contains('open')){nts.forEach(o=>{if(o!==b)shut(o)});openNt(b);return}
+  // while a notebook is open the others are dimmed background: tapping one just closes the open notebook
+  if(!b.classList.contains('open')){if(ntShelf.querySelector('.nt.open')){closeNt();return}openNt(b);return}
   const r=b.getBoundingClientRect();
   if(e.clientX>=r.left){b._n<4?turn(b,b._n+1):finish(b)}else{b._n>0?turn(b,b._n-1):shut(b)}}));
  document.addEventListener('click',e=>{if(!e.target.closest('.nt'))closeNt()});onTap(e=>{if(!e.target.closest('.nt'))closeNt()});
