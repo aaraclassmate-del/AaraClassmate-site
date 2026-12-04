@@ -1040,6 +1040,8 @@ header{-webkit-transform:translateZ(0);transform:translateZ(0)}
 <div class="tee-zoom" id="teeZoom" role="dialog" aria-modal="true" aria-label="T-shirt preview" hidden><div class="tz-backdrop"></div><button class="tz-close" type="button" aria-label="Close preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="tz-nav tz-prev" type="button" aria-label="Previous T-shirt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="tz-nav tz-next" type="button" aria-label="Next T-shirt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><figure class="tz-stage"><div class="tz-float"><img class="tz-img" alt=""></div><figcaption class="tz-cap"><span class="tz-count"></span><b class="tz-title"></b><span class="tz-text"></span></figcaption></figure></div>
 <script>
 (()=>{
+// tap anywhere (touch or pen): Safari on iPhone/iPad skips click events on plain areas, so outside-taps are caught here
+const onTap=fn=>{let sx=0,sy=0,t=0;document.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;t=Date.now()},{passive:true});document.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'||Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10||Date.now()-t>700)return;fn(e)},{passive:true})};
 const $=s=>document.querySelector(s),book=$('#book');
 if(book){const leaves=[...book.querySelectorAll('.leaf')],N=leaves.length,prev=$('#prev'),next=$('#next'),count=$('#count');
 let n=0,touched=false;
@@ -1082,7 +1084,7 @@ if(fan){
  const anim=()=>{fan.classList.add('anim');clearTimeout(fan.t);fan.t=setTimeout(()=>fan.classList.remove('anim'),1400)};
  const shut=()=>{if(!fan.classList.contains('has-open'))return;anim();books.forEach(b=>{b.classList.remove('open');b.setAttribute('aria-expanded','false')});fan.classList.remove('has-open');openQ=null};
  books.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const was=b.classList.contains('open');shut();if(!was){anim();b.classList.add('open');b.setAttribute('aria-expanded','true');fan.classList.add('has-open');openQ=q}}));
- document.addEventListener('click',e=>{if(!e.target.closest('.covers'))shut()});
+ document.addEventListener('click',e=>{if(!e.target.closest('.covers'))shut()});onTap(e=>{if(!e.target.closest('.covers'))shut()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
  function frame(){
   raf=0;if(!shelf)return;
@@ -1151,7 +1153,7 @@ if(ntShelf){
   if(!b.classList.contains('open')){nts.forEach(o=>{if(o!==b)shut(o)});openNt(b);return}
   const r=b.getBoundingClientRect();
   if(e.clientX>=r.left){b._n<4?turn(b,b._n+1):finish(b)}else{b._n>0?turn(b,b._n-1):shut(b)}}));
- document.addEventListener('click',e=>{if(!e.target.closest('.nt'))closeNt()});
+ document.addEventListener('click',e=>{if(!e.target.closest('.nt'))closeNt()});onTap(e=>{if(!e.target.closest('.nt'))closeNt()});
  document.addEventListener('keydown',e=>{const b=ntShelf.querySelector('.nt.open');if(e.key==='Escape')closeNt();else if(b&&e.key==='ArrowRight'){e.preventDefault();b._n<4?turn(b,b._n+1):finish(b)}else if(b&&e.key==='ArrowLeft'){e.preventDefault();b._n>0?turn(b,b._n-1):shut(b)}});
  addEventListener('resize',closeNt);
 }
@@ -1159,7 +1161,7 @@ const yr=document.getElementById('year');if(yr)yr.textContent=new Date().getFull
 const menu=$('#menu'),nav=$('nav');
 menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('show'));
 nav.onclick=e=>{if(e.target.closest('a')){nav.classList.remove('show');menu.setAttribute('aria-expanded',false)}};
-const closeMenu=f=>{if(!nav.classList.contains('show'))return;nav.classList.remove('show');menu.setAttribute('aria-expanded','false');if(f)menu.focus()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu(true)});document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenu(false)});
+const closeMenu=f=>{if(!nav.classList.contains('show'))return;nav.classList.remove('show');menu.setAttribute('aria-expanded','false');if(f)menu.focus()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu(true)});document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenu(false)});onTap(e=>{if(!e.target.closest('header'))closeMenu(false)});
 const map={Uniforms:['Uniforms'],Accessories:['Bags, ID cards'],'Gifts and calendars':['Gifts','Calendars']};
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>(map[a.dataset.pick]||[a.dataset.pick]).forEach(v=>{const c=$(`input[value="${v}"]`);if(c)c.checked=true})));
 $('#form').addEventListener('submit',e=>{
@@ -1285,16 +1287,16 @@ const fly=async card=>{if(busy)return;const block=document.getElementById(card.d
  const cx=innerWidth/2,cy=innerHeight/2,lift=(f,k)=>{const dx=(cx-(f.r.left+f.r.width/2))*k,dy=(cy-(f.r.top+f.r.height/2))*k;return{dx,dy}};
  // 1) pieces pop up out of the card and gather towards the middle while the page glides down (one quick move)
  fl.forEach((f,i)=>{const{dx,dy}=lift(f,.55),r=i%2?1:-1;f.mid='translate('+dx+'px,'+(dy-22)+'px) scale(1.25) rotate('+r*7+'deg)';
-  f.c.animate([{transform:'none'},{transform:'translateY(-22px) scale(1.18) rotate('+r*4+'deg)',offset:.28},{transform:f.mid}],{duration:720,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'})});
- await glide(y,720);
+  f.c.animate([{transform:'none'},{transform:'translateY(-22px) scale(1.18) rotate('+r*4+'deg)',offset:.28},{transform:f.mid}],{duration:1300,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'})});
+ await glide(y,1300);
  // 3) each piece lands on its own tile, the tile pops
  await Promise.all(fl.map((f,i)=>{const im=block.querySelector('.tee img[src="'+f.src+'"]'),t=im&&im.closest('.tee');
   if(!t)return f.c.animate([{transform:f.mid,opacity:1},{transform:f.mid+' scale(.5)',opacity:0}],{duration:240,fill:'forwards'}).finished;
   const tr=t.querySelector('.tee-img').getBoundingClientRect(),s=Math.min(tr.width/f.r.width,tr.height/f.r.height),
    dx=tr.left+tr.width/2-(f.r.left+f.r.width/2),dy=tr.top+tr.height/2-(f.r.top+f.r.height/2),off=tr.right<0||tr.left>innerWidth;
-  const a=f.c.animate([{transform:f.mid,opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale('+s+') rotate(0deg)',opacity:off?0:1}],{duration:440,delay:i*24,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});
+  const a=f.c.animate([{transform:f.mid,opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale('+s+') rotate(0deg)',opacity:off?0:1}],{duration:880,delay:i*(220/Math.max(1,fl.length-1)),easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});
   return a.finished.then(()=>{t.classList.remove('landed');void t.offsetWidth;t.classList.add('landed');setTimeout(()=>t.classList.remove('landed'),900);
-   return f.c.animate([{opacity:off?0:1},{opacity:0}],{duration:160,fill:'forwards'}).finished})}));
+   return f.c.animate([{opacity:off?0:1},{opacity:0}],{duration:200,fill:'forwards'}).finished})}));
  fl.forEach(f=>f.c.remove());card.classList.remove('launch');busy=false};
 cards.forEach(card=>{card.addEventListener('click',e=>{if(e.target.closest('a'))return;fly(card)});
  card.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===card){e.preventDefault();fly(card)}})});
