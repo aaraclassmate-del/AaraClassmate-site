@@ -954,14 +954,6 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}summary::ma
 @media(max-width:860px){.fw-row{grid-template-rows:repeat(2,auto);grid-auto-columns:30%}}
 @media(max-width:560px){.fw-row{grid-auto-columns:44%}.pcard-fw .pc-coll{gap:6px}}
 /* Notebooks section: the range we print, as paper tags */
-.nb-range{margin:6px 0 30px}
-.nb-range-label{display:block;margin-bottom:10px;font:700 .78rem "Hind Madurai",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ffd84d}
-.nb-range ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.nb-range li{position:relative;padding:8px 16px 8px 26px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;font:600 .95rem "Hind Madurai",sans-serif;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .3s ease,border-color .3s ease,transform .3s ease}
-.nb-range li::before{content:"";position:absolute;left:12px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--yellow)}
-@media(hover:hover){.nb-range li:hover{background:rgba(255,216,77,.16);border-color:rgba(255,216,77,.6);transform:translateY(-2px)}}
-@media(max-width:560px){.nb-range ul{gap:8px}.nb-range li{font-size:.88rem;padding:7px 13px 7px 23px}.nb-range li::before{left:10px}}
-.lite .nb-range li{-webkit-backdrop-filter:none;backdrop-filter:none}
 /* Safari hardening: closed notebooks never show the inside of the cover (shown once the cover passes halfway) */
 #notebooks .nt .nt-in{transition:visibility 0s linear .9s}
 #notebooks .nt:not(.open) .nt-in{visibility:hidden;transition-delay:.4s}
@@ -991,8 +983,8 @@ img.wa-ico{object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
 html.tz-lock .wa-float{opacity:0;pointer-events:none}
 @media(max-width:600px){.wa-float{right:14px;bottom:14px;width:54px;height:54px}}
 @media(max-width:1340px) and (min-width:561px){.site-footer .foot-bar .wrap{padding-right:76px}}
-.lite .wa-float,.lite .wa-ring,.lite .wa-float img{animation:none}.lite .wa-ring{display:none}
-@media(prefers-reduced-motion:reduce){.wa-float,.wa-float img{animation:none}.wa-ring{display:none}}
+.lite .wa-float,.lite .wa-ring{animation:none}.lite .wa-ring{display:none}
+@media(prefers-reduced-motion:reduce){.wa-float{animation:none}.wa-ring{display:none}.wa-float img{animation:waUpDown 1.8s ease-in-out .8s infinite!important}}
 /* WhatsApp logo in the hero and footer buttons: rings like a phone every few seconds */
 .hero .btn-wa .wa-ico,.site-footer .btn-wa .wa-ico{position:relative;border-radius:50%;animation:waRing 3.2s ease-in-out 1.5s infinite,waGlow 3.2s ease-out 1.5s infinite;transform-origin:50% 60%}
 .hero .btn-wa:hover .wa-ico,.site-footer .btn-wa:hover .wa-ico,.hero .btn-wa:focus-visible .wa-ico,.site-footer .btn-wa:focus-visible .wa-ico{animation:waRingFast .6s ease-in-out infinite,waGlow 1.2s ease-out infinite}
@@ -1065,7 +1057,7 @@ requestAnimationFrame(tick);setTimeout(()=>{if(!done){done=true;show(1);L.classL
 </div>
 </div></section>
 <div class="sep-deco sd-notebooks" aria-hidden="true"><svg class="sd-line" viewBox="0 0 1200 72" preserveAspectRatio="none"><path d="M0 22.3 L24 30.5 L48 21.8 L72 37.4 L96 22.9 L120 32.8 L144 24.5 L168 36.7 L192 18.1 L216 37.5 L240 19.2 L264 29.4 L288 25.4 L312 28.1 L336 20.6 L360 27.8 L384 18.1 L408 34.2 L432 24.9 L456 35.6 L480 23.4 L504 28.1 L528 22.4 L552 32.5 L576 19.1 L600 36.4 L624 18.1 L648 35.5 L672 18.7 L696 27.8 L720 23.2 L744 34.9 L768 24.4 L792 35.7 L816 24.2 L840 34.9 L864 17.8 L888 30.9 L912 18.7 L936 34.1 L960 20.6 L984 30.5 L1008 23.8 L1032 30.6 L1056 24.5 L1080 33.1 L1104 19.1 L1128 32.1 L1152 22.1 L1176 31.7 L1200 19.9" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
-<section id="notebooks" class="alt"><div class="wrap"><h2>Notebooks for every period on the timetable</h2><p>Each one carries your school's own cover. Tap a notebook to open it.</p><div class="nb-range"><span class="nb-range-label">All with your school printing</span><ul><li>Small size</li><li>King size</li><li>Long size</li><li>Diary</li><li>Practical note</li><li>Graph composition</li><li>Exam paper</li></ul></div>
+<section id="notebooks" class="alt"><div class="wrap"><h2>Notebooks for every period on the timetable</h2><p>Each one carries your school's own cover. Tap a notebook to open it.</p>
 <ul class="nt-shelf">
 <li class="nt-item"><button type="button" class="nt" aria-expanded="false" aria-label="Open the Record notes notebook"><span class="nt-page pg ruled"><span class="pg-h">Experiment 1</span><span class="pg-p">Aim, apparatus and procedure, written up neatly for the lab record.</span></span><span class="nt-lid"><span class="nt-cover" style="--c:#d9622b;--t:#fff"><span class="nt-open" aria-hidden="true">Open</span><span class="nt-badge"><img src="assets/img/logo-mark.png" alt="" width="240" height="175"><span class="nt-brand"><b>AARA</b> CLASSMATE</span></span><span class="nt-title">Record Note</span><span class="nt-sub">Lab &amp; practical records</span><span class="nt-label"><span>Name</span><span>Class</span><span>Subject</span></span></span><span class="nt-in"><span class="hand">This notebook belongs to</span><span class="line">&nbsp;</span><span class="nt-spec">60 / 70 GSM paper &middot; 300 GSM cover</span></span></span></button><h3>Record notes</h3><p>Lab records and practical work, in 60 or 70 GSM paper</p></li>
 <li class="nt-item"><button type="button" class="nt" aria-expanded="false" aria-label="Open the Long notebooks notebook"><span class="nt-page pg ruled"><span class="pg-h">Chapter 3</span><span class="pg-p">The everyday book for theory, class notes and homework.</span></span><span class="nt-lid"><span class="nt-cover" style="--c:#b5212a;--t:#fff"><span class="nt-open" aria-hidden="true">Open</span><span class="nt-badge"><img src="assets/img/logo-mark.png" alt="" width="240" height="175"><span class="nt-brand"><b>AARA</b> CLASSMATE</span></span><span class="nt-title">Long Note</span><span class="nt-sub">Theory, notes &amp; homework</span><span class="nt-label"><span>Name</span><span>Class</span><span>Subject</span></span></span><span class="nt-in"><span class="hand">This notebook belongs to</span><span class="line">&nbsp;</span><span class="nt-spec">60 / 70 GSM paper &middot; 300 GSM cover</span></span></span></button><h3>Long notebooks</h3><p>The everyday book for theory, notes and homework</p></li>
