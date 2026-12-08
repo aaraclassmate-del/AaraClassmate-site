@@ -570,7 +570,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 #loader{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:radial-gradient(120% 90% at 80% 10%,#162a55 0%,#0d1830 55%,#0a1226 100%);transition:transform .85s cubic-bezier(.76,0,.24,1)}
 #loader.ld-out{transform:translateY(-100%)}
 html:has(#loader:not(.ld-out)){overflow:hidden}
-.ld-track{position:relative;width:max-content;white-space:nowrap;animation:ldSlide 5s cubic-bezier(.33,.1,.25,1) both}
+.ld-track{position:relative;width:max-content;white-space:nowrap;animation:ldSlide 3.5s cubic-bezier(.33,.1,.25,1) both}
 .ld-word{display:block;font:800 25vw/.92 "Anek Latin",system-ui,sans-serif;font-stretch:82%;letter-spacing:-.025em;color:rgba(255,255,255,.1)}
 .ld-word.ld-fill{position:absolute;inset:0;color:var(--yellow);clip-path:inset(0 100% 0 0)}
 .ld-foot{position:absolute;left:clamp(20px,5vw,64px);right:clamp(20px,5vw,64px);bottom:clamp(24px,6vh,56px);display:flex;align-items:center;gap:20px}
@@ -990,6 +990,14 @@ html.tz-lock .wa-float{opacity:0;pointer-events:none}
 @media(max-width:1340px) and (min-width:561px){.site-footer .foot-bar .wrap{padding-right:76px}}
 .lite .wa-float,.lite .wa-ring{animation:none}.lite .wa-ring{display:none}
 @media(prefers-reduced-motion:reduce){.wa-float{animation:none}.wa-ring{display:none}}
+/* WhatsApp logo in the hero and footer buttons: rings like a phone every few seconds */
+.hero .btn-wa .wa-ico,.site-footer .btn-wa .wa-ico{position:relative;border-radius:50%;animation:waRing 3.2s ease-in-out 1.5s infinite,waGlow 3.2s ease-out 1.5s infinite;transform-origin:50% 60%}
+.hero .btn-wa:hover .wa-ico,.site-footer .btn-wa:hover .wa-ico,.hero .btn-wa:focus-visible .wa-ico,.site-footer .btn-wa:focus-visible .wa-ico{animation:waRingFast .6s ease-in-out infinite,waGlow 1.2s ease-out infinite}
+@keyframes waRing{0%,58%,100%{transform:rotate(0) scale(1)}62%{transform:rotate(-16deg) scale(1.15)}66%{transform:rotate(14deg) scale(1.15)}70%{transform:rotate(-12deg) scale(1.15)}74%{transform:rotate(10deg) scale(1.12)}78%{transform:rotate(-6deg) scale(1.06)}82%{transform:rotate(0) scale(1)}}
+@keyframes waRingFast{0%,100%{transform:rotate(0) scale(1.15)}25%{transform:rotate(-14deg) scale(1.18)}75%{transform:rotate(14deg) scale(1.18)}}
+@keyframes waGlow{0%,58%{box-shadow:0 0 0 0 rgba(37,211,102,0)}62%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}90%,100%{box-shadow:0 0 0 10px rgba(37,211,102,0)}}
+.lite .hero .btn-wa .wa-ico,.lite .site-footer .btn-wa .wa-ico{animation:none}
+@media(prefers-reduced-motion:reduce){.hero .btn-wa .wa-ico,.site-footer .btn-wa .wa-ico{animation:none!important}}
 </style>
 </head>
 <body id="top">
@@ -997,10 +1005,10 @@ html.tz-lock .wa-float{opacity:0;pointer-events:none}
 <noscript><style>#loader{display:none}</style></noscript>
 <script>(()=>{const L=document.getElementById('loader');if(!L)return;
 const bar=L.querySelector('.ld-bar i'),pct=L.querySelector('.ld-pct'),fill=L.querySelector('.ld-fill');
-let p=0,done=false,t0=0;const DUR=5000,fl=document.querySelector('link[href*="fonts.googleapis"]');
+let p=0,done=false,t0=0;const DUR=3500,fl=document.querySelector('link[href*="fonts.googleapis"]');
 // steady fill: the same slow pace on fast and slow connections
 const show=(v,now)=>{bar.style.width=(v*100).toFixed(2)+'%';pct.textContent=Math.round(v*100)+'%';const W=fill.offsetWidth,H=fill.offsetHeight,A=H*.05,lam=Math.max(160,H*1.05),ph=(now||0)/520,lvl=(1-v)*(H+2*A)-A,pts=[];for(let x=0;x<=W+28;x+=28){pts.push(x+'px '+(lvl+A*Math.sin(2*Math.PI*x/lam+ph)).toFixed(1)+'px')}pts.push(W+'px '+H+'px','0px '+H+'px');fill.style.clipPath='polygon('+pts.join(',')+')'};
-const tick=now=>{if(done)return;if(!t0){if(fl&&!fl.sheet&&now<3000){show(0,now);requestAnimationFrame(tick);return}t0=now}p=Math.min(1,(now-t0)/DUR);show(p,now);if(p>=1){done=true;setTimeout(()=>{L.classList.add('ld-out');setTimeout(()=>L.remove(),950)},450);return}requestAnimationFrame(tick)};
+const tick=now=>{if(done)return;if(!t0){if(fl&&!fl.sheet&&now<1200){show(0,now);requestAnimationFrame(tick);return}t0=now}p=Math.min(1,(now-t0)/DUR);show(p,now);if(p>=1){done=true;setTimeout(()=>{L.classList.add('ld-out');setTimeout(()=>L.remove(),950)},250);return}requestAnimationFrame(tick)};
 requestAnimationFrame(tick);setTimeout(()=>{if(!done){done=true;show(1);L.classList.add('ld-out');setTimeout(()=>L.remove(),950)}},DUR+7000);})();</script>
 <div class="vertical-lines" aria-hidden="true"><div class="line-1"></div><div class="line-2"></div><i class="beam"></i><i class="beam up"></i><i class="beam"></i><i class="beam"></i><i class="beam up"></i><i class="beam"></i></div>
 <a class="skip" href="#main">Skip to content</a>
