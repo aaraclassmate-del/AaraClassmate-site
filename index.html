@@ -574,7 +574,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 #loader{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:radial-gradient(120% 90% at 80% 10%,#162a55 0%,#0d1830 55%,#0a1226 100%);transition:transform .85s cubic-bezier(.76,0,.24,1)}
 #loader.ld-out{transform:translateY(-100%)}
 html:has(#loader:not(.ld-out)){overflow:hidden}
-.ld-track{position:relative;width:max-content;white-space:nowrap;animation:ldSlide 3.5s cubic-bezier(.33,.1,.25,1) both}
+.ld-track{position:relative;width:max-content;white-space:nowrap;transform:translateX(14vw);will-change:transform}
 .ld-word{display:block;font:800 25vw/.92 "Anek Latin",system-ui,sans-serif;font-stretch:82%;letter-spacing:-.025em;color:rgba(255,255,255,.1)}
 .ld-word.ld-fill{position:absolute;inset:0;color:var(--yellow);clip-path:inset(0 100% 0 0)}
 .ld-foot{position:absolute;left:clamp(20px,5vw,64px);right:clamp(20px,5vw,64px);bottom:clamp(24px,6vh,56px);display:flex;align-items:center;gap:20px}
@@ -585,10 +585,9 @@ html:has(#loader:not(.ld-out)){overflow:hidden}
 .ld-pct{min-width:3.4em;text-align:right;font:700 clamp(.95rem,1.4vw,1.15rem) "Anek Latin",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.04em;color:#fff}
 @keyframes ldShimmer{to{background-position:-200% 0}}
 @keyframes ldPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.7}}
-@keyframes ldSlide{from{transform:translateX(14vw)}to{transform:translateX(-58vw)}}
 @keyframes ldFill{to{clip-path:inset(0 0 0 0)}}
 @keyframes ldBar{to{transform:scaleX(1)}}
-@media(max-width:560px){.ld-word{font-size:42vw}@keyframes ldSlide{from{transform:translateX(10vw)}to{transform:translateX(-120vw)}}}
+@media(max-width:560px){.ld-word{font-size:42vw}.ld-track{transform:translateX(10vw)}}
 @media(prefers-reduced-motion:reduce){.ld-track,.ld-bar i,.ld-bar i::after{animation:none}#loader{transition:opacity .4s ease}#loader.ld-out{transform:none;opacity:0}}
 /* Craft Book: stack of five colour sheets on a back cover */
 .nt-back{position:absolute;top:-2.2cqw;bottom:-2.2cqw;left:0;right:-2.8cqw;border-radius:3px 12px 12px 3px;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,0) 9%),linear-gradient(160deg,rgba(255,255,255,.18),transparent 45%),var(--bc,#f2c200);box-shadow:0 22px 40px -18px rgba(20,33,63,.6);opacity:0;transition:opacity .2s .85s}
@@ -1025,10 +1024,12 @@ html.tz-lock .wa-float{opacity:0;pointer-events:none}
 <div id="loader" aria-hidden="true"><div class="ld-track"><span class="ld-word">Aara Classmate</span><span class="ld-word ld-fill">Aara Classmate</span></div><div class="ld-foot"><span class="ld-tag">Crafted for your thoughts</span><span class="ld-bar"><i></i></span><span class="ld-pct">0%</span></div></div>
 <noscript><style>#loader{display:none}</style></noscript>
 <script>(()=>{const L=document.getElementById('loader');if(!L)return;
-const bar=L.querySelector('.ld-bar i'),pct=L.querySelector('.ld-pct'),fill=L.querySelector('.ld-fill');
+const bar=L.querySelector('.ld-bar i'),pct=L.querySelector('.ld-pct'),fill=L.querySelector('.ld-fill'),track=L.querySelector('.ld-track');
+// the wordmark slides with the bar: same progress value, same linear pace
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,small=matchMedia('(max-width:560px)'),slide=v=>{if(calm)return;const a=small.matches?10:14,b=small.matches?-120:-58;track.style.transform='translateX('+(a+(b-a)*v).toFixed(2)+'vw)'};
 let p=0,done=false,t0=0;const DUR=3500,fl=document.querySelector('link[href*="fonts.googleapis"]');
 // steady fill: the same slow pace on fast and slow connections
-const show=(v,now)=>{bar.style.width=(v*100).toFixed(2)+'%';pct.textContent=Math.round(v*100)+'%';const W=fill.offsetWidth,H=fill.offsetHeight,A=H*.05,lam=Math.max(160,H*1.05),ph=(now||0)/520,lvl=(1-v)*(H+2*A)-A,pts=[];for(let x=0;x<=W+28;x+=28){pts.push(x+'px '+(lvl+A*Math.sin(2*Math.PI*x/lam+ph)).toFixed(1)+'px')}pts.push(W+'px '+H+'px','0px '+H+'px');fill.style.clipPath='polygon('+pts.join(',')+')'};
+const show=(v,now)=>{slide(v);bar.style.width=(v*100).toFixed(2)+'%';pct.textContent=Math.round(v*100)+'%';const W=fill.offsetWidth,H=fill.offsetHeight,A=H*.05,lam=Math.max(160,H*1.05),ph=(now||0)/520,lvl=(1-v)*(H+2*A)-A,pts=[];for(let x=0;x<=W+28;x+=28){pts.push(x+'px '+(lvl+A*Math.sin(2*Math.PI*x/lam+ph)).toFixed(1)+'px')}pts.push(W+'px '+H+'px','0px '+H+'px');fill.style.clipPath='polygon('+pts.join(',')+')'};
 const tick=now=>{if(done)return;if(!t0){if(fl&&!fl.sheet&&now<1200){show(0,now);requestAnimationFrame(tick);return}t0=now}p=Math.min(1,(now-t0)/DUR);show(p,now);if(p>=1){done=true;setTimeout(()=>{L.classList.add('ld-out');setTimeout(()=>L.remove(),950)},250);return}requestAnimationFrame(tick)};
 requestAnimationFrame(tick);setTimeout(()=>{if(!done){done=true;show(1);L.classList.add('ld-out');setTimeout(()=>L.remove(),950)}},DUR+7000);})();</script>
 <div class="vertical-lines" aria-hidden="true"><div class="line-1"></div><div class="line-2"></div><i class="beam"></i><i class="beam up"></i><i class="beam"></i><i class="beam"></i><i class="beam up"></i><i class="beam"></i></div>
