@@ -367,8 +367,9 @@ footer{background:#0d1830}
 .sig-script{display:block;font:400 3.4rem/1 "Mrs Saint Delafield",cursive;color:var(--ink);transform:rotate(-4deg);transform-origin:left bottom;margin:0 0 8px -4px}
 .about-content .sig-meta{margin:0;font:600 .74rem/1.5 "Anek Latin",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#5a6788}
 .sig-meta span{color:var(--yellow);margin:0 .35em}
-.sig-pair{display:flex;flex-direction:column;gap:22px;margin-top:10px}
-.sig-pair .sig-script{margin-bottom:10px}
+.sig-pair{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:end;gap:22px 40px;margin-top:10px}
+.sig-pair .sig-script{margin-bottom:10px;font-size:clamp(2.2rem,3.4vw,2.7rem);white-space:nowrap}
+@media(max-width:560px){.sig-pair{grid-template-columns:auto}}
 .about-content .sig-name{margin:0;font:600 1rem/1.5 "Anek Latin",sans-serif;letter-spacing:.02em;color:var(--ink)}
 /* numbered values */
 .values{list-style:none;margin-top:36px;border-top:1px solid rgba(20,33,63,.16)}
